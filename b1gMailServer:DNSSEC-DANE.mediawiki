@@ -25,5 +25,5 @@ Verwendet man die Domain ''b1gmail-dane.de'', als MX-Server ''mail.b1gmail-dane.
 ==== Prüfung ====
 Zur Prüfung kann man z.B. den Mailserver-Checker von [https://de.ssl-tools.net/mailservers/ ssl-tools.net] verwenden.
 <div style="border:1px solid #ccc;background-color:#ffc;padding-left:1em;">
-<p>SSL-Tools cacht die Ergebnisse, sodass man ggf. auf den Button 'Erneut prüfen' klicken muss, um aktuelle Ergebnisse zu erhalten.</p>
+<p><b>Achtung:</b> SSL-Tools cacht die Ergebnisse, sodass man ggf. auf den Button 'Erneut prüfen' klicken muss, um aktuelle Ergebnisse zu erhalten.</p>
 </div>
