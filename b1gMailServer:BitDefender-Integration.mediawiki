@@ -1,0 +1,49 @@
+Ab b1gMailServer 2.8 lassen sich viele Drittanbieter-Anwendungen mittels Milter-Schnittstelle einbinden - so auch BitDefender Security for Mail Servers.
+
+== Anforderungen ==
+Es wird ein Linux-Server benötigt, der sowohl von b1gMailServer als auch BitDefender unterstützt wird. Eine Integration von Windows-Versionen von BitDefender ist nicht vorgesehen.
+
+== Einrichtung ==
+Da BitDefender von Haus aus b1gMailServer nicht als unterstützten Mailserver anbietet, muss die Konfiguration zunächst von Hand angepasst werden.
+=== Vorbereitung von BitDefender ===
+<ol>
+<li>Installieren Sie BitDefender gemäß der [https://www.bitdefender.com/support/installing-bitdefender-security-for-mail-servers-(linux)-1553.html Installationanleitung des Herstellers]. Bei der Einrichtung werden Sie nach Ihrem E-Mail-Server gefragt. Wählen Sie dort Option "SMTP Proxy - works with any Mail Transfer Agent". (Es wird dennoch später die Milter-Schnittstelle verwendet.)</li>
+<li>Aktivieren Sie nach erfolgter Installation die Milter-Schnittstelle:<pre>/opt/BitDefender/bin/bdsafe agent enable milter</pre></li>
+<li>Falls Sie nicht wissen, als welcher User Ihre b1gMailServer-Installation läuft, können Sie dies rausfinden mittels <pre>cat /opt/b1gmailserver/b1gmailserver.cfg | grep ^user</pre>
+<li>Aktivieren Sie BitDefender-Zugriff für den b1gMailServer-User, wobei Sie den User-Namen entsprechend anpassen:<pre>/opt/BitDefender/bin/bdsafe registry configure localusers add b1gmail-user
+usermod -a -G bitdefender b1gmail-user</pre></li>
+<li>Nun müssen noch Zugriffsrechte angepasst werden, damit b1gMailServer BitDefender erreichen kann:<pre>chmod 731 /var/run/BitDefender
+chown b1gmail-user:bitdefender /opt/BitDefender/bin/bdmilterd
+chmod u+s /opt/BitDefender/bin/bdmilterd</pre></li>
+<li>BitDefender neu starten:<pre>/opt/BitDefender/bin/bd restart</pre></li>
+</ol>
+=== Integration in b1gMailServer ===
+<ol>
+<li>Öffnen Sie im b1gMailServer-Admin-Plugin die Seite ''SMTP''.</li>
+<li>Klicken Sie unten bei ''Mail-Filter (Milter)'' auf ''Bearbeiten''.</li>
+<li>Fügen Sie einen neuen Eintrag mit folgenden Einstellungen ein:
+{| class="wikitable"
+!'''Titel'''
+|BitDefender
+|-
+!'''Typ'''
+|Unix-Socket
+|-
+!'''Adresse'''
+|/var/run/BitDefender/bdmilterd.sock
+|-
+!'''Port'''
+|0
+|-
+!'''Standard-Aktion'''
+|Akzeptieren
+|-
+!'''Optionen'''
+|''Nicht auth.'' und ''Authentifiziert''
+|-
+!'''Position'''
+|(unverändert)
+|}
+</li>
+<li>Nach dem Hinzufügen sollte die BitDefender-Integration ab sofort funktionieren. Ein Test ist z.B. mittels der [https://www.heise.de/security/dienste/emailcheck/virendummies/eicar/ Testseite von Heise] möglich.</li>
+</ol>
