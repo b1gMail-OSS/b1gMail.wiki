@@ -28,4 +28,3 @@ Das b1gMail-Wiki dient als Hilfe-System für b1gMail.
 === Entwickler ===
 * [[Developer:Plugins|Plugins]]
 * [[Developer:Templates|Templates]]
-* [[Developer:My.b1gMail.com|my.b1gMail.com]]
