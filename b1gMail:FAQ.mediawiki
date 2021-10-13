@@ -1,0 +1,17 @@
+Diese Seite enthält eine Liste häufig gestellter Fragen mit zugehörigen Antworten.
+
+== E-Mail-Versand/-Empfang ==
+=== Alle eingehenden E-Mails werden als Spam markiert bzw. landen im Spam-Ordner. ===
+Auf einigen Systemen, auf denen in der DNS-Konfiguration eine Suchdomain eingestellt ist, die einen Wildcard-Eintrag besitzt, kann es bei aktiviertem DNSBL-Filter dazu kommen, dass alle E-Mails fälschlicherweise als Spam bewertet und behandelt werden.
+Wenn Sie von diesem Problem betroffen sind, können Sie dies wie folgt lösen:
+<ol>
+<li>Loggen Sie sich in den Adminbereich Ihrer b1gMail-Installation ein</li>
+<li>Rufen Sie die Seite "Einstellungen" -> "E-Mail" -> "Anti-Spam" auf</li>
+<li>Ändern Sie die Liste der DNSBL-Server so, dass am Ende jeder Zeile bzw. jedes Servernamens ein "." steht (ohne voranstehendes Leerzeichen). Beispiel: <pre>dnsbl.domain1.xy.
+dnsbl.domain2.xy.</pre></li>
+</ol>
+Sollte das Problem danach weiterhin auftreten, überprüfen Sie bitte andere mögliche Ursachen, z.B. einen falsch oder ungünstig trainierten statistischen Filter. Diesen können Sie im Adminbereich auf der selben Seite (bei globalem Trainingsmodus) bzw. im User-Account (bei lokalem Trainingsmodus) zurücksetzen. Eine weitere mögliche Ursache ist eine ungültige Empfangsregel.
+
+== Sonstiges ==
+=== Wie ziehe ich b1gMail auf einen neuen Server um? ===
+Wenn Sie b1gMail auf einen neuen Server/Webspace umziehen möchten, lesen Sie bitte das Dokument [[b1gMail:Server-Umzug|Server-Umzug]].
