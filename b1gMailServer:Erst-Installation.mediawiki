@@ -1,0 +1,113 @@
+Die Installation von b1gMailServer gliedert sich im Wesentlichen in zwei Schritte: Der Installation des Administrations-Plugins für b1gMail, mit dem später die Konfiguration und Administration erfolgt, sowie die Installation der eigentlichen Server-Komponente, welche die Dienste bereitstellt. Der folgende Artikel beschreibt die Vorgehensweise zur Installation.
+
+== Schritt 1: Beschaffung ==
+Der erste Schritt zur Installation von b1gMailServer ist die Beschaffung des Archivs, das die b1gMailServer-Dateien enthält. 
+
+Von b1gMailServer existieren zwei Windows-Versionen sowie zwei Linux-Versionen - jeweils eine für 32-bit- und eine für 64-bit-Systeme. Wenn Sie sich nicht sicher sind, ob Sie ein 32-bit- oder 64-bit-Betriebssystem auf Ihrem Linux-Server einsetzen, können Sie dies durch Eingabe von <pre>uname -m</pre> herausfinden. Ist die Ausgabe <tt>x86_64</tt>, handelt es sich um ein 64-bit-System. Auf Windows-Servern finden Sie diese Angebe unter 'Systemtyp', nachdem Sie rechts auf 'Computer' im Startmenü und dann auf 'Eigenschaften' geklickt haben.</li>
+
+Nachdem Sie die Datei ''b1gmailserver-<version>-<architektur>.zip'' heruntergeladen haben, entpacken Sie diese mit einem Programm wie unzip, WinZIP oder WinRAR.
+
+== Schritt 2: Installation des Administrations-Plugins ==
+Die Verwaltung von b1gMailServer erfolgt über ein Plugin für den Administrationsbereich von b1gMail. Somit haben Sie Zugriff auf alle relevanten Einstellungen in einem Administrationsbereich.
+Gehen Sie wie folgt vor, um dieses Plugin zu installieren.
+<ol>
+<li>Loggen Sie sich in den b1gMail-Adminbereich ein.</li>
+<li>Wählen Sie im Menü den Eintrag 'Plugins' und klicken Sie im daraufhin aufklappenden Untermenü auf den Unterpunkt 'Plugins'.</li>
+<li>Wählen Sie die Register-Karte 'Installieren'.</li>
+<li>Wählen Sie als Plugin-Paket die Datei ''BMSAdmin-<version>.bmplugin'' aus, die Sie beim Entpacken des b1gMailServer-Archivs enthalten haben und klicken Sie auf 'Installieren'.</li>
+<li>Prüfen Sie die Informationen zur Plugin-Herkunft und klicken Sie auf 'Installieren'.</li>
+<li>Wählen Sie im linken Menü den neu erschienenen Menüpunkt 'b1gMailServer' und dann die Register-Karte 'E-Mail-Verarbeitung'. Stellen Sie sicher, dass der 'Pfad zu PHP' dort korrekt eingestellt ist. Beim Einsatz eines Linux-Servers ist der Pfad meist schon korrekt erkannt worden; verwenden Sie hingegen einen Windows-Server, muss der Pfad in jedem Falle korrigiert werden.</li>
+</ol>
+Fahren Sie nun mit der Installation der Server-Komponente fort (Schritt 3, siehe unten).
+
+<div style="border:1px solid #ccc;background-color:#ffc;padding-left:1em;">
+<p><b>Achtung!</b> Damit Sie später POP3-, IMAP- und/oder SMTP-Zugriff auf b1gMail-E-Mail-Konten haben, müssen Sie in den Gruppeneinstellungen die entsprechenden Funktionen noch erlauben. Standardmäßig ist dies deaktiviert. Klicken Sie dazu im Adminbereich-Menü auf 'Gruppen' -> 'Gruppen' und bei der entsprechenden Gruppe auf das Bearbeiten-Symbol.</p>
+</div>
+
+== Schritt 3: Installation der Server-Komponente ==
+Netzwerkdienste wie POP3, SMTP und IMAP laufen immer auf einem bestimmten TCP/IP-Port. Der Standardport für POP3 ist 110, für SMTP 25 und für IMAP 143. Es kann immer nur ein Programm gleichzeitig einen Port belegen (pro IP-Adresse/Netzwerk-Interface).
+Wenn also schon ein POP3-, SMTP- oder IMAP-Server auf Ihrem Server läuft, kann b1gMailServer die Dienste nicht auf den gleichen Ports starten.
+Falls auf Ihrem Server schon Dienste eines anderen Mailservers laufen, haben Sie folgende Möglichkeiten:
+* Deaktivieren Sie die bisherigen Mailserver-Dienste, falls Sie diese nicht mehr benötigen.
+* Buchen Sie eine zweite IP-Adresse für Ihren Server, binden Sie die bisherigen Mailserver-Dienste an Ihre "alte" IP-Adresse und binden  Sie die b1gMailServer-Dienste während der Installation an die neue IP-Adresse.
+* Verschieben Sie die Dienste des bisherigen Mailservers auf Nicht-Standard-Ports.
+* Installieren Sie b1gMailServers Dienste auf Nicht-Standard-Ports.
+
+<div style="border:1px solid #ccc;background-color:#ffc;padding-left:1em;">
+<p><b>Achtung!</b> Wenn Sie den SMTP-Dienst auf einem anderen Port als 25 installieren, hat dies zur Folge, dass Sie b1gMailServer nicht mehr als MX-Server/Empfangsmethode einsetzen können. Sie müssen dann eine Empfangsmethode für b1gMail konfigurieren, z.B. das POP3-CatchAll-Gateway. Hinweise dazu finden Sie in der [[b1gMail:Installation|b1gMail-Installations-Dokumentation.</p>
+</div>
+
+Je nach verwendetem Betriebssystem gestaltet sich die Installation anders. Bitte folgen Sie der Anleitung des von Ihnen verwendeten Systems.
+
+=== Linux ===
+Gehen Sie folgendermaßen vor, um die Installation auf einem Linux-Server durchzuführen.
+
+* Laden Sie die Datei ''b1gmailserver-<version>-<architektur>.run'', die Sie im Schritt 1 heruntergeladen und entpackt haben, auf Ihren Server hoch. '''Wichtig:''' Der Upload muss im BINARY-Modus erfolgen, falls Sie per FTP hochladen. Viele FTP-Clients erkennen die Datei fälschlicherweise als ASCII-Datei, da sie mit einer ASCII-Sequenz beginnt.
+* Loggen Sie sich per SSH als ''root'' auf Ihren Server ein.
+* Wechseln Sie per <tt>cd</tt> in das Verzeichnis, in das Sie gerade die .run-Datei hochgeladen haben.
+* Führen Sie die Datei mit folgendem Kommando aus, wobei Sie den Dateinamen durch den tatsächlichen Dateinamen der hochgeladenen Datei austauschen:
+<pre>sh b1gmailserver-<version>-<architektur>.run</pre>
+* Wählen Sie mit den Pfeiltasten im erscheinenden Fenster Ihre Sprache aus und drücken Sie die Eingabetaste.
+<ol>
+<li>Der Hinweis-Bildschirm zum Aufruf der webbasierten Setup-Routine erscheint. Der weitere Verlauf der Installation erfolgt webbasiert. Um fortzufahren, rufen Sie bitte die im Hinweisbildschirm angegebene Adresse in Ihrem Web-Browser auf.<br />
+'''Hinweis:''' In seltenen Fällen kann das Installationsprogramm die externe IP-Adresse des Servers nicht korrekt feststellen. Sollte die genannte Installations-Adresse nicht funktionieren, ersetzen Sie die IP-Adresse bitte durch die korrekte IP-Adresse Ihres Servers bzw. den Domain-/Hostnamen Ihres Servers.
+</li>
+<li>Zur Anmeldung im daraufhin erscheinenden Login-Bildschirm verwenden Sie den Benutzernamen ''admin'' und das im Hinweis-Bildschirm angegebene Passwort.
+</li>
+<li>Lesen Sie sich die Lizenzbedingungen aufmerksam durch. Wenn Sie einverstanden mit diesen sind, wählen Sie die entsprechende Option und klicken Sie auf 'Weiter'. Damit verpflichten Sie sich dazu, sich an diese Bedingungen zu halten.
+</li>
+<li>Geben Sie Ihren b1gMailServer-Lizenz-Key, den Sie im Kundencenter von B1G Software finden können, ein und klicken Sie auf 'Weiter'.
+</li>
+<li>Wählen Sie aus, welche b1gMailServer-Komponenten Sie installieren möchten und ändern Sie die zu verwendenden Ports, sofern diese belegt sind oder Sie abweichende Ports verwenden möchten.
+Falls Sie die Dienste an eine bestimmte IP-Adresse binden möchten, können Sie die jeweilige IP-Adresse unter 'Interface' eintragen.
+Die Spalte 'Verfügbar' signalisiert, ob der gewählte Port auf dem gewählten Interface noch verfügbar ist.<br />
+Bitte beachten Sie auch die dargestellten wichtigen Hinweise. Klicken Sie danach auf 'Weiter'.
+</li>
+<li>Geben Sie in die Zugangsdaten zur MySQL-Datenbank von b1gMail ein und klicken Sie dann auf 'Weiter'. b1gMailServer benötigt die MySQL-Zugangsdaten zur Datenbank von b1gMail und '''keine''' eigene Datenbank!
+</li>
+<li>Falls Sie den Systembenutzer oder die -gruppe ändern möchten, mit deren Rechten die b1gMailServer-Prozesse später laufen sollen, können Sie dies nun tun. Meist können die vorgeschlagenen Daten übernommen werden, die aus den Besitzern des b1gMail-''data''-Ordners ermittelt wurden. Klicken Sie dann auf 'Weiter'.<br />
+'''Wichtig:''' Benutzer/Gruppe müssen Lese- und Schreibzugriff auf das b1gMail-''data''-Verzeichnis (inkl. Unterordner und -dateien) haben.
+</li>
+<li>Kontrollieren Sie die Installationszusammenfassung und klicken Sie auf 'Installieren', um die Installation durchzuführen.
+</li>
+<li>Nach Abschluss der Installation erscheint eine entsprechende Meldung und der Hinweis-Bildschirm aus Schritt 6 im SSH-/Terminal-Fenster wird geschlossen. Die Installation ist damit abgeschlossen.
+</li>
+<li>Starten Sie den ''xinetd''-Dienst neu:<pre>/etc/init.d/xinetd restart</pre></li>
+<li>In der Regel ist es sinnvoll, den b1gMailServer-Wartschleifen-Dienst ''bms-queue'' beim Start des Servers automatisch starten zu lassen. Dazu sollte dieser in das jeweilige Runlevel bzw. den Start-Prozess des Systems integriert werden. Je nach Distribution ist dies meist mit einem der folgenden Kommandos möglich:<pre>chkconfig --add bms-queue</pre> oder <pre>update-rc.d bms-queue start 99 3 4 5 .</pre>
+</ol>
+
+=== Windows ===
+Gehen Sie folgendermaßen vor, um die Installation auf einem Windows-Server durchzuführen.
+<ol>
+<li>Hinterlegen Sie im Administrationsbereich von b1gMail (falls noch nicht geschehen) unter 'Allgemein' -> 'Lizenz' Ihren b1gMailServer-Lizenz-Key.</li>
+<li>Laden Sie die Datei ''b1gmailserver-<version>-win32.exe'', die Sie im Schritt 1 heruntergeladen und entpackt haben, auf Ihren Server hoch.
+<br />'''Wichtig:''' Der Upload muss im BINARY-Modus erfolgen, falls Sie per FTP hochladen.</li>
+<li>Loggen Sie als Administrator auf Ihren Windows-Server ein, z.B. per Remotedesktopverbindung.</li>
+<li>Wechseln Sie mit dem Explorer in das Verzeichnis, in das Sie gerade die Datei hochgeladen haben.
+</li>
+<li>Starten Sie die Datei per Doppelklick.</li>
+<li>Klicken Sie auf 'Weiter'.</li>
+<li>Lesen Sie die Lizenzbedingungen aufmerksam durch und klicken Sie auf 'Annehmen', um die Lizenzbedingungen anzunehmen und fortzufahren.
+</li>
+<li>Wählen Sie das Verzeichnis aus, in das b1gMailServer installiert werden soll. Wir empfehlen, das vorgeschlagene Verzeichnis beizubehalten. Klicken Sie dann auf 'Installieren', um mit der Installation zu beginnen.
+</li>
+<li>Warten Sie, während b1gMailServer und alle zugehörigen Komponenten und Dienste installiert werden. Falls auf Ihrem Server das .NET-Framework nicht mindestens in Version 2.0 vorhanden ist, werden Sie gefragt, ob Sie dies herunterladen und installieren möchten. Bestätigen Sie diese Abfrage und warten Sie, während das Framework automatisch heruntergeladen und installiert wird.
+Kurz vor Fertigstellung der Installation wird das Fenster 'b1gMailServer-Einstellungen' geöffnet.</li>
+<li>Geben Sie im Reiter 'Allgemein' die Zugangsdaten zu der MySQL-Datenbank an, in der Sie b1gMail installiert haben. Bei Bedarf können Sie das Warteschleifen-Verzeichnis ändern.
+<br/>'''Achtung:''' Das Warteschleifen-Verzeichnis entspricht ''nicht'' dem ''data''-Verzeichnis von b1gMail sondern muss ein sonst ungenutztes Verzeichnis sein!
+</li>
+<li>Wählen Sie den Reiter 'Ports' und geben Sie die Ports an, auf denen die einzelnen b1gMailServer-Dienste laufen sollen. Sie können durch Angabe einer IP-Adresse die Dienste auch an eine bestimmte IP-Adresse binden; bei Angabe von ''0.0.0.0'' werden die Dienst an alle verfügbaren IP-Adresse gebunden.
+<br />'''Wichtig:''' Die Ports dürfen auf den angegebenen IP-Adressen noch nicht belegt sein - ansonsten kann der entsprechende Dienst später nicht gestartet werden.
+</li>
+<li>Speichern Sie die Einstellungen per Klick auf 'OK' ab.</li>
+<li>Klicken Sie auf 'Fertig stellen' um die Installation abzuschließen und den b1gMailServer-Manager zu starten.</li>
+<li>Starten Sie im b1gMailServer-Manager alle gewünschten Dienste.</li>
+</ol>
+
+== Optionale Schritte ==
+Nach der nun erfolgten Installation von b1gMailServer können Sie optionale Zusatz-Features aktivieren, indem Sie die entsprechende Anleitung befolgen:
+* [[b1gMailServer:TLS-Konfiguration|Aktivierung des TLS-Supports]] zum verschlüsseltem Zugriff per POP3/IMAP/SMTP
+* [[b1gMailServer:Autodiscover_und_Autoconfig|Einrichtung von Autodiscover und Autoconfig]] zur vereinfachten Einrichtung von E-Mail-Accounts in Clients wie Outlook und Thunderbird
+
+== Administration ==
+Nach der Installation finden Sie in der [[b1gMailServer:Administration|Administrations-Dokumentation]] alle Informationen zur Administration Ihrer neuen b1gMailServer-Installation.
