@@ -42,5 +42,3 @@ cp server.cert /opt/b1gmailserver/tls/server.cert</pre>
 
 == Test ==
 Zum Test loggen Sie sich einmalig per SMTP, POP3 oder IMAP in einen Account ein. Im Administrationsbereich wird der TLS-Support auf der Übersichtsseite des b1gMailServer-Admin-Plugins ('Plugins' -> 'b1gMailServer') bei korrekter Ablage der Dateien als vorhanden angezeigt.
-
-[[Datei:Bms_tlsactive.PNG|350px|thumb|left|Darstellung im Adminbereich bei aktiviertem TLS-Support]]
