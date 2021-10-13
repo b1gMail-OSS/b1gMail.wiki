@@ -21,7 +21,7 @@ Weiterhin muss der Server folgende Anforderungen erfüllen:
 
 == Installation von Z-Push mit b1gMail-Backend ==
 <ol>
-<li>Die erforderlichen/empfoglenen PHP-Erweiterungen (siehe oben) installieren, z.B. mit dem Paketmanager der Linux-Distribution.</li>
+<li>Die erforderlichen/empfohlenen PHP-Erweiterungen (siehe oben) installieren, z.B. mit dem Paketmanager der Linux-Distribution.</li>
 <li>Die aktuelle Version von Z-Push [http://z-push.sourceforge.net/soswp/index.php?pages_id=39 herunterladen] und auf den eigenen Server hochladen.</li>
 <li>Per SSH auf den Server einloggen und das Z-Push-Archiv entpacken:<pre>tar xzvf z-push-*.tar.gz</pre></li>
 <li>Das Verzeichnis <tt>/usr/share/z-push/</tt> erstellen und den Inhalt des soeben entpackten Ordners in dieses kopieren:<pre>mkdir -p /usr/share/z-push
