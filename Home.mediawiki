@@ -1,0 +1,31 @@
+Das b1gMail-Wiki dient als Hilfe-System für b1gMail.
+
+== Inhalt ==
+=== b1gMail ===
+* [[b1gMail:Installation|Installation]]
+* [[b1gMail:Administration|Administration]]
+* [[b1gMail:Benutzer|Benutzer]]
+* [[b1gMail:FAQ|FAQ]]
+
+=== b1gMailServer ===
+* [[b1gMailServer:Installation|Installation]]
+* [[b1gMailServer:Administration|Administration]]
+* [[b1gMailServer:Mail-Client-Einrichtung|Mail-Client-Einrichtung]]
+* [[b1gMailServer:FAQ|FAQ]]
+
+=== PremiumAccount-Plugin ===
+* [[PremiumAccount:Installation|Installation]]
+* [[PremiumAccount:Administration|Administration]]
+* [[PremiumAccount:Benutzer|Benutzer]]
+* [[PremiumAccount:FAQ|FAQ]]
+
+=== Fax-Plugin ===
+* [[Fax:Installation|Installation]]
+* [[Fax:Administration|Administration]]
+* [[Fax:Benutzer|Benutzer]]
+* [[Fax:FAQ|FAQ]]
+
+=== Entwickler ===
+* [[Developer:Plugins|Plugins]]
+* [[Developer:Templates|Templates]]
+* [[Developer:My.b1gMail.com|my.b1gMail.com]]
