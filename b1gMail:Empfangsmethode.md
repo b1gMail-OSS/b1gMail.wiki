@@ -1,3 +1,5 @@
+# Entscheidung für eine Empfangsmethode
+
 Damit b1gMail E-Mails empfangen kann, müssen diese vom empfangenden Mail-Server an
 b1gMail übergeben werden.
 
