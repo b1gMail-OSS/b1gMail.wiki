@@ -1,6 +1,38 @@
 Diese Seite enthält eine Liste häufig gestellter Fragen mit zugehörigen Antworten.
 
+== Allgemein ==
+
+=== Welche Voraussetzungen muss mein System für b1gMail erfüllen? ===
+
+Um b1gMail installieren und verwenden zu können, benötigen Sie Webspace, der mindestens die folgenden Anforderungen erfüllen muss:
+
+<ol>
+<li>PHP ab Version 5.4.0</li>
+<li>Mind. 20 MB freier Speicherplatz</li>
+<li>MySQL-Datenbank mit mind. 30 MB Speicher</li>
+<li>Eine der unterstützten Empfangsmethode, die unter [[b1gMail:Empfangsmethode|Empfangsmethode]] beschrieben ist</li>
+</ol>
+
+Sie können unser Server-Test-Script verwenden, um Ihren Webspace automatisch auf Kompatibilität mit b1gMail prüfen zu lassen. Wir empfehlen bei dedizierten Servern Linux bzw. Unix als Betriebssystem und Apache als Webserver-Software.
+
+=== Benötige ich zum Betrieb von b1gMail einen eigenen Root-Server? ===
+
+Nein. b1gMail ist im Gegensatz zu vielen anderen Webmail-Lösungen auch ohne eigenen Root-Server verwendbar.
+
+Ein eigener Root-Server wird nur dann benötigt, wenn Sie Ihren Benutzern neben dem Zugriff per Web-Interface auch Zugriff per POP3/IMAP/SMTP anbieten möchten.
+
+=== Wie viele Benutzer / E-Mails kann ich mit b1gMail verwalten? ===
+
+Die maximale Anzahl an E-Mails und Benutzer ist durch b1gMail nicht beschränkt und hängt ausschließlich von der Leistung Ihres Servers ab. Bedenken Sie, dass Sie für jeden Benutzer den für diesen zur Verfügung gestellten Speicherplatz auf dem Server zur Verfügung haben sollten. In der Regel nutzt ein Benutzer jedoch natürlich nicht 100% seines Speichers aus.
+
+
 == E-Mail-Versand/-Empfang ==
+
+=== Wo speichert b1gMail empfangene E-Mails? ===
+
+b1gMail speichert die E-Mails Ihrer Benutzer in Dateien auf Ihrem Webspace ab und verwaltet gleichzeitig einen Index zum Schnellzugriff auf wichtige E-Mail-Informationen in der MySQL-Datenbank. Auf diese Weise werden die Vorteile von Datenbank und Dateisystem kombiniert und auch große Mengen an E-Mails können effizient verwaltet werden.
+
+
 === Alle eingehenden E-Mails werden als Spam markiert bzw. landen im Spam-Ordner. ===
 Auf einigen Systemen, auf denen in der DNS-Konfiguration eine Suchdomain eingestellt ist, die einen Wildcard-Eintrag besitzt, kann es bei aktiviertem DNSBL-Filter dazu kommen, dass alle E-Mails fälschlicherweise als Spam bewertet und behandelt werden.
 Wenn Sie von diesem Problem betroffen sind, können Sie dies wie folgt lösen:
@@ -13,5 +45,10 @@ dnsbl.domain2.xy.</pre></li>
 Sollte das Problem danach weiterhin auftreten, überprüfen Sie bitte andere mögliche Ursachen, z.B. einen falsch oder ungünstig trainierten statistischen Filter. Diesen können Sie im Adminbereich auf der selben Seite (bei globalem Trainingsmodus) bzw. im User-Account (bei lokalem Trainingsmodus) zurücksetzen. Eine weitere mögliche Ursache ist eine ungültige Empfangsregel.
 
 == Sonstiges ==
+
 === Wie ziehe ich b1gMail auf einen neuen Server um? ===
 Wenn Sie b1gMail auf einen neuen Server/Webspace umziehen möchten, lesen Sie bitte das Dokument [[b1gMail:Server-Umzug|Server-Umzug]].
+
+=== Benötige ich zum Betrieb von b1gMail das b1gMailServer-AddOn? ===
+
+Nein. b1gMailServer wird nur dann benötigt, wenn Sie Ihren Benutzern auch Zugriff per POP3, SMTP und/oder IMAP anbieten möchten.
