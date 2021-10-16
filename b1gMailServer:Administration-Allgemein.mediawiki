@@ -1,0 +1,29 @@
+Die Seite 'Allgemein' enthält allgemeine Einstellungen, die für alle Dienste gelten, z.B. Lizenz- und Logging-Einstellungen.
+
+== Benutzer-Bereich ==
+Hier kann konfiguriert werden, ob im Benutzerbereich von b1gMail unter 'Einstellungen' eine Einstellungsseite für b1gMailServer angezeigt werden soll. Diese Seite enthält Informationen zu den POP3-/IMAP-/SMTP-Zugangsdaten und ggf. weitere Einstellungen. Wenn die Option 'Login anzeigen' aktiviert wurde, wird diese Seite mit den Login-Daten angezeigt. Der Bereich enthält folgende Einstellungen:
+<ul>
+<li>'''Login-Daten anzeigen?'''<br />Falls aktiviert, wird eine Seite mit POP3-/IMAP-/SMTP-Zugangsdaten im Benutzerbereich unter 'Einstellungen' angezeigt (nur dann, wenn in den Gruppeneinstellungen mindestens einer der Dienste erlaubt wurde).</li>
+<li>'''POP3-Server/-Port:'''<br />Legt fest, welcher POP3-Servername und -Port dem Benutzer angezeigt wird.</li>
+<li>'''SMTP-Server/-Port:'''<br />Legt fest, welcher SMTP-Servername und -Port dem Benutzer angezeigt wird.</li>
+<li>'''IMAP-Server/-Port:'''<br />Legt fest, welcher IMAP-Servername und -Port dem Benutzer angezeigt wird.</li>
+</ul>
+
+== Logging ==
+Hier werden Einstellungen zur Speicherung von Log-Meldungen festgelegt:
+<ul>
+<li>'''Debug-Meldungen loggen?'''<br />Falls aktiviert, loggt b1gMailServer ausführliche Meldungen, die z.B. zur Fehlersuche nützlich sein können. '''In Produktivumgebungen sollte diese Option dringend deaktiviert sein''', da sie große Datenmengen generiert und auch datenschutzrelevante Meldungen erzeugt.</li>
+<li>'''Hinweise loggen?'''<br />Loggt Hinweis-Meldungen, z.B. in den Sitzungen ausgeführte Kommando-Namen.</li>
+<li>'''Warnungen loggen?'''<br />Loggt Warnungen, die auf Probleme im Betriebsauflauf hinweisen.</li>
+<li>'''Fehler loggen?'''<br />Loggt kritische Fehler, die unbedingt durch den Administrator zu behandeln sind.</li>
+<li>'''Auto-Archivierung?'''<br />Hier wird festgelegt, ob b1gMailServer die angefallenen Logs nach einer einstellbaren Zeit automatisch archivieren soll, d.h. aus der Datenbank ins Dateisystem (''logs''-Ordner) verschieben soll. Ist die Option 'Kopie im Archiv speichern' ''nicht'' aktiviert, werden die Log-Meldungen aus der Datenbank gelöscht und nicht im Dateisystem gesichert.</li>
+</ul>
+
+== Automatischer IP-Bann ==
+Dies ist eine Sicherheitsfunktion, die Clients, die durch Fehlverhalten auffallen, für eine bestimmte Zeit bannen, d.h. von den Diensten ausschließen kann. Die Funktion ist wie folgt konfigurierbar:
+<ul>
+<li>'''Überwachen:'''<br />Legt fest, welche Arten von Fehlverhalten durch die Funktion überwacht werden soll.</li>
+<li>'''Erlaubte Versuche''' und '''Im Zeitraum'''<br/>Legt fest, wie viele Fehlverhalten-Ereignisse in welchem Zeitraum toleriert werden, bevor ein Bann erfolgt.</li>
+<li>'''Bannen für:'''<br />Legt fest, wie lange ein Bann andauern soll. (In Sekunden.)</li>
+</ul>
+Unter 'Liste' ist außerdem eine Liste aller momentan gebannten IP-Adressen einsehbar. Per Klick auf 'Zurücksetzen' wird die Liste geleert; damit werden alle Banns aufgehoben.
