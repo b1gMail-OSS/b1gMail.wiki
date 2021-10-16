@@ -1,0 +1,12 @@
+Auf der Seite 'Statistiken' sind Statistiken, die im b1gMailServer-Betrieb generiert wurden, einsehbar.
+
+Die Statistiken sind je Monat anzeigbar. Per Klick auf 'Statistiken zurücksetzen' werden alle Statistik-Daten unwiderruflich gelöscht.
+
+Folgende Statistik-Typen sind verfügbar:
+<ul>
+<li>'''POP3:'''<br />Anzahl der POP3-Sitzungen und dabei entstandener Traffic.</li>
+<li>'''IMAP:'''<br />Anzahl der IMAP-Sitzungen und dabei entstandener Traffic.</li>
+<li>'''SMTP:'''<br />Anzahl der SMTP-Sitzungen und dabei entstandener Traffic.</li>
+</ul>
+
+Die Statistiken werden sowohl graphisch als Diagramm als auch tabellarisch mit Zahlenwerten dargestellt. Unter der Tabelle findet man außerdem die Summe über die Werte aller Tage als Zahlenwert.
