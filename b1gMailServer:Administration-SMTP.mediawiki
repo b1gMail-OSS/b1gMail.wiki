@@ -1,0 +1,66 @@
+== Allgemein ==
+<ul>
+<li>'''Begrüßung:'''<br />Legt fest, welche Begrüßungs-Zeichenfolge der SMTP-Server nach Verbindungsaufbau senden soll. Diese Zeichenkette ist i.d.R. nicht für den Benutzer sichtbar.</li>
+<li>'''Timeout:'''<br />Legt fest, wie lange eine Verbindung inaktiv sein darf (in Sekunden), bevor sie automatisch getrennt wird.</li>
+<li>'''Mail-Größenlimit:'''<br />Legt eine Obergrenze für die Größe von durch den SMTP-Server angenommene Mails fest. Wird diese Größe überschreitet, wird die E-Mail in allen Fällen abgelehnt.</li>
+<li>'''SMTP-Authentifizierung?'''<br />Falls aktiviert, unterstützt der SMTP-Server Authentifizierung. Auf diese Weise können sich Ihre Benutzer am SMTP-Server anmelden und E-Mails einliefern.</li>
+<li>'''Reverese-DNS-Lookup?'''<br />Falls aktiviert, löst der SMTP-Dienst die IP-Adresse des Clients in einen Hostnamen auf. Falls zusätzlich ''Mails ablehnen, wenn HELO-Hostname abweicht'' aktiviert ist, wird der SMTP-Server keine E-Mails von nicht authentifizierten Clients annehmen, wenn der Hostname, den der Client während des HELO-/EHLO-Kommandos sendet, vom aufgelösten Reverse-DNS-Hostnamen abweicht.</li>
+</ul>
+
+== Verbindungs-Klassifizierung ==
+Über diesen Bereich gelangen Sie zu den Editoren für Subnetz- und DNSBL-Regeln.
+
+=== Klassifizierung ===
+Als Klassifizierung stehen in den Subnetz- und DNSBL-Regeln folgende Optionen zur Verfügung:
+<ul>
+<li>'''Nicht vertrauenswürdig (Standard)'''<br />Der Verbindung wird nicht vertraut. Die Lieferung von ausgehenden Mails (Outbound) wird nicht gestattet. Eingehende Mails (Inbound) können eingeliefert werden, wenn der Client alle dafür nötigen Auflagen und Prüfungen erfüllt/besteht.</li>
+<li>'''Vertrauenswürdig'''<br />Der Verbindung wird uneingeschränkt vertraut. Es können Outbound- und Inbound-Mails ohne Restriktionen eingeliefert werden. Der Server fungiert für die Verbindung auch als Relay.<br />'''Achtung:''' Verwenden Sie diese Einstellung nur mit äußerster Vorsicht. Deklarieren Sie nur Verbindungen von Servern, die Sie selbst verwalten, als vertrauenswürdig sowie die Loopback-Adresse 127.0.0.1. Ansonsten kann Ihr Server zum offenen Relay werden und z.B. von Spammern missbraucht werden.</li>
+<li>'''DialUp-Host'''<br />Es werden weder Outbound- noch Inbound-Mails akzeptiert, außer der Client authentifiziert sich vorher korrekt. Sinnvolle Klassifikation vor allem für Clients aus DialUp-Netzen.</li>
+<li>'''Verbindung ablehnen'''<br />Die Verbindung wird direkt am Start der SMTP-Sitzung abgelehnt. Dem Client wird keine Möglichkeit gegeben, Kommandos auszuführen, er kann also keine Mails einliefern und sich auch nicht authentifizieren.</li>
+<li>'''Grey-Listing deaktivieren'''<br />Wie ''Nicht vertrauenswürdig (Standard)'', jedoch wird Grey-Listing für den Client deaktiviert.</li>
+<li>'''Grey-Listing und IP-Bann deaktivieren'''<br />Wie ''Nicht vertrauenswürdig (Standard)'', jedoch werden Grey-Listing und die IP-Bann-Funktion (siehe [[b1gMailServer:Administration/Allgemein|Allgemein]]) für den Client deaktiviert.</li>
+</ul>
+
+=== Subnetz-Regeln ===
+In den Subnetz-Regeln sind Regeln festlegbar, die eingehende Verbindungen je nach der IP-Adresse des Clients klassifizieren. Pro Regel sind ein Subnetz, eine Subnetzmaske und die Klassifizierung festlegbar, die auf die Verbindung angewandt wird, wenn die Client-IP-Adresse zum angegebenen Subnetz gehört.
+
+Für IPv4-Adressen können Subnetzmasken im Format 255.255.255.255 oder in CIDR-Notation (z.B. 32) angegeben werden. Für IPv6-Adressen wird nur die CIDR-Notation unterstützt (z.B. 128).
+
+Neue Einträge können über die letzte Zeile der Tabelle angelegt werden. Bestehende Einträge können direkt bearbeitet oder durch Setzen eines Häkchen in der 'Löschen'-Spalte entfernt werden. Alle Änderungen werden bei Klick auf 'Speichern' übernommen.
+
+=== DNSBL-Regeln ===
+In den DNSBL-Regeln sind Regeln festlegbar, die eingehende Verbindungen nach der Präsenz auf einer DNSBL-Liste klassifizieren. Pro Regel sind der DNSBL-Server und die Klassifizierung festlegbar, die auf die Verbindung angewandt wird, wenn die Client-IP-Adresse auf der entsprechenden DNSBL-Liste gelistet ist. Außerdem wird angegeben, ob es sich um eine DNSBL-Liste mit IPv4- oder IPv6-Adressen handelt.
+
+Neue Einträge können über die letzte Zeile der Tabelle angelegt werden. Bestehende Einträge können direkt bearbeitet oder durch Setzen eines Häkchen in der 'Löschen'-Spalte entfernt werden. Alle Änderungen werden bei Klick auf 'Speichern' übernommen.
+
+== Einschränkungen für nicht-vertrauenswürdige Verbindungen ==
+In diesem Bereich werden Einschränkungen konfiguriert, die für Verbindungen gelten, die als nicht vertrauenswürdig klassifiziert wurden (vgl. ''Klassifizierung'', s.o.):
+<ul>
+<li>'''Verbindungs-Verzögerung:'''<br />Eingehende Verbindungen werden für diese Anzahl an Sekunden verzögert. So wird einerseits die maximale Verbindungsfrequenz reduziert. Andererseits werden während der Verzögerung eingehende Daten überwacht. Sollten entgegen des SMTP-Standards vor Senden der Begrüßung durch b1gMailServer Daten vom Client eingehen, wird die Verbindung wegen Protokollverletzung geschlossen (sinnvoll zur Abwehr von Clients, die nicht standardkonform arbeiten, meist Spammer).</li>
+<li>'''Verzögerung bei Fehler:'''<br />Bei fehlerhaften Kommandos bzw. Aktionen wird eine Verzögerung über die hier angegebene Zeit (in Sekunden) ausgelöst.</li>
+<li>'''Fehler-Soft-Limit:'''<br />Werden mehr als die hier angegebene Anzahl von fehlerhaften Kommandos/Aktionen gesendet, werden folgende Kommandos generell nur noch mit der o.g. Verzögerung ausgeführt (auch erfolgreiche).</li>
+<li>'''Fehler-Hard-Limit:'''<br />Wird diese Anzahl an fehlerhaften Kommandos/Aktionen überschritten, wird die SMTP-Verbindung getrennt.</li>
+</ul>
+
+== Grey-Listing ==
+Grey-Listing ist eine Technik zur Reduktion des Spam-Aufkommens. Baut ein bis dato unbekannter Client eine Verbindung auf und will eine E-Mail einliefern, so wird die Einlieferung zunächst mit einem temporären Fehlercode abgelehnt. Erst wenn der Client einen zweiten Verbindungsversuch vornimmt (wozu er nach SMTP-Standard verpflichtet ist), wird die E-Mail angenommen. So wird den Versendern von Massen-E-Mails bzw. Spam die Einlieferung erschwert.
+<ul>
+<li>'''Aktivieren?'''<br />Falls aktiviert, wird die Grey-Listing-Funktion des SMTP-Dienstes aktiviert.</li>
+<li>'''Intervall:'''<br />Legt fest, nach wie vielen Sekunden nach dem ersten Verbindungsversuch der Client einen erneuten Einlieferungsversuch unternehmen darf.</li>
+<li>'''Reconnect-Wartezeit:'''<br />Legt fest, wie lange der SMTP-Dienst die IP-Adresse des Clients speichert und auf einen erneuten Einlieferungsversuch wartet. Erfolgt in dieser Zeit kein erneuter Einlieferungsversuch, wird die IP-Adresse aus der Grey-List gelöscht und der Client wieder als unbekannt angesehen.</li>
+<li>'''Ablauf nach:'''<br />Legt fest, nach wie vielen Stunden ein (bestätigter) Grey-List-Eintrag wieder verfällt und erneut bestätigt werden muss.</li>
+<li>'''Liste:'''<br />Ein Klick auf 'Anzeigen' öffnet die Grey-List-Anzeige mit einer Liste aller momentan gespeicherter Clients sowie des Datums der letzten Verbindung und des Status (bestätigt/unbestätigt). Hier können auch einzelne Einträge gelöscht werden. Per Klick auf 'Zurücksetzen' werden alle Einträge aus der Grey-List gelöscht.</li>
+</ul>
+
+== Sender Policy Framework (SPF) ==
+Der SMTP-Dienst enthält Unterstützung für das Sender Policy Framework (SPF). Diese Funktion erkennt gefälschte E-Mail-Absender, sofern von der Domain des (angeblichen) E-Mail-Absenders unterstützt.
+<ul>
+<li>'''Aktivieren?'''<br />Aktiviert/deaktiviert die SPF-Unterstützung.</li>
+<li>'''SPF-Header schreiben?'''<br />Falls aktiviert, wird in eingehende Mails ein ''Received-SPF''-Header mit dem Ergebnis der SPF-Prüfung geschrieben, wie vom SPF-Standard empfohlen.</li>
+<li>'''Bei erfolgreicher Prüfung:'''<br />Legt Aktionen fest, die bei erfolgreicher SPF-Prüfung (d.h. kein gefälschter Absender) ausgeführt werden:<ul>
+  <li>'''Grey-Listing deaktivieren''' deaktiviert für diese Verbindung die Grey-Listing-Funktion.</li>
+</ul></li>
+<li>'''Bei fehlgeschlagener Prüfung:'''<br />Legt Aktionen fest, die bei fehlgeschlagener SPF-Prüfung (d.h. gefälschter Absender) ausgeführt werden:<ul>
+  <li>'''E-Mail ablehnen''' lehnt die Annahme der jeweiligen E-Mail ab.</li>
+</ul></li>
+</ul>
