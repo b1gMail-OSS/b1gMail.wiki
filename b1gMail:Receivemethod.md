@@ -59,17 +59,17 @@ The following is an example of how to set up the pipe gateway for the Postfix ma
 4. create a new file with the name `.forward`.
 `vi .forward`
 5. type the following line into the file, replacing the path `/srv/www/htdocs/web2/html/b1gmail/` with the directory where you uploaded b1gMail; replace `/usr/bin/php` with the absolute path to the PHP interpreter: 
-`|"/usr/bin/php -q /srv/www/htdocs/web2/html/b1gmail/interface/pipe.php"`.
+`|"/usr/bin/php -q /srv/www/htdocs/web2/html/b1gmail/interface/pipe.php"`
 6. save the file and close the editor
-7. open the file `/etc/postfix/virtual` with `vi /etc/postfix/virtual`.
+7. open the file `/etc/postfix/virtual` with `vi /etc/postfix/virtual`
 8. at the end of the file, for each domain you want to use with b1gMail, create the following two lines, replacing b1gmailuser with the user from step 2 and example.com with the respective domain:
 
    `example.com b1gmailuser`
 
    `@example.com b1gmailuser`
 
-9. save the file and close the editor.
-10. apply the changes by typing `postmap /etc/postfix/virtual` and `service postfix restart`.
+9. save the file and close the editor
+10. apply the changes by typing `postmap /etc/postfix/virtual` and `service postfix restart`
 
 ## Postfix transport map gateway
 
@@ -77,8 +77,8 @@ Setting up the `postfix transport map gateway` receiving method requires root/sh
 
 Please follow the instructions below to set it up. Depending on your system configuration, the steps required for your system may differ slightly.
 
-1. log in to your server via SSH as user "root
-2. open the file "/etc/postfix/master.cf" in a text editor, e.g. "vi
+1. log in to your server via SSH as user "root"
+2. open the file "/etc/postfix/master.cf" in a text editor, e.g. "vi"
 `vi /etc/postfix/master.cf`
 3. add the following line at the end of the file, replacing the path `/srv/www/htdocs/web2/html/b1gmail/` with the directory where you uploaded b1gMail and `wwrun` with the user your web server is running under; please replace `/usr/bin/php` with the absolute path to the PHP interpreter:
 `b1gmailtransport unix - n n - 15 pipe flags=Rq user=wwwrun argv=/usr/bin/php /srv/www/htdocs/web2/html/b1gmail/interface/pipe.php ${sender} -- ${recipient}`
