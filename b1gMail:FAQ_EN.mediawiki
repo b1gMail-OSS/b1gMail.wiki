@@ -10,7 +10,7 @@ In order to run b1gMail, your webspace will have to fulfill the following system
 <li>PHP 5.4.0 or newer</li>
 <li>At least 20 MB free Web space</li>
 <li>MySQL database at least 30 MB free space</li>
-<li>One of the supported receive methods described in  [[b1gMail:Empfangsmethode|Receive method]]</li>
+<li>One of the supported receive methods described in  [[b1gMail:b1gMail:Receivemethod|Receive method]]</li>
 </ol>
 
 You can use our server test tool to check your webspace for compatibility with b1gMail.  For dedicated servers, we recommend Linux or Unix as the operating system and Apache as the web server software.
