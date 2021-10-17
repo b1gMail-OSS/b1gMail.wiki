@@ -36,8 +36,8 @@ b1gMail stores your users mails in files on your web space and simultaneously ma
 On some systems where a search domain is set in the DNS configuration that has a wildcard entry, all emails may be incorrectly evaluated and treated as spam if the DNSBL filter is enabled.
 If you are affected by this problem, you can solve this as follows:
 <ol>
-<li>Log into the admin area of your b1gMail installation</li>.
-<li>Go to the "Settings" -> "Email" -> "Anti-Spam" page</li>.
+<li>Log into the admin area of your b1gMail installation</li>
+<li>Go to the "Settings" -> "Email" -> "Anti-Spam" page</li>
 <li>Change the list of DNSBL servers so that there is a "." at the end of each line or server name (without a preceding space). Example: <pre>dnsbl.domain1.xy.
 dnsbl.domain2.xy.</pre></li>
 </ol>
