@@ -49,7 +49,7 @@ Depending on your server/webspace configuration, you can use one of the followin
 
 ==== When having an own dedicated root server ====
 
- In case you have an own dedicated root server, you can use b1gMail's own email server b1gMailServer to operate b1gMail in stand-alone mode without having to install a third-party mail server. b1gMailServer accepts emails at port 25 and delivers them to the b1gMail accounts of your users.
+In case you have an own dedicated root server, you can use b1gMail's own email server b1gMailServer to operate b1gMail in stand-alone mode without having to install a third-party mail server. b1gMailServer accepts emails at port 25 and delivers them to the b1gMail accounts of your users.
 
 In case you are using the Postfix mail server and do not want to use b1gMailServer, you can set up an interface between Postfix and b1gMail (using transport maps). 
 
