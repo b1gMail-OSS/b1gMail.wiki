@@ -26,5 +26,9 @@ Das b1gMail-Wiki dient als Hilfe-System für b1gMail.
 * [[Fax:FAQ|FAQ]]
 
 === Entwickler ===
+* [[Entwickler:Plugins|Plugins]]
+* [[Entwickler:Templates|Templates]]
+
+=== Developer ===
 * [[Developer:Plugins|Plugins]]
 * [[Developer:Templates|Templates]]
