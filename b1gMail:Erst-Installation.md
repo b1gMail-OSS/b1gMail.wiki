@@ -16,5 +16,6 @@ Versehen Sie die folgenden Dateien und Ordner auf Ihrem Webspace mit Schreibrech
 * temp/cache/
 * templates/modern/cache/
 * data/
+
 Rufen Sie die Installationsroutine von b1gMail durch Aufruf des Ordners /setup/ in Ihrem Browser auf (z.B. http://www.ihre-domain.xy/b1gmail/setup/) und folgen Sie den Anweisungen des Installations-Assistenten.
 Löschen Sie nach erfolgter Installation den Ordner "setup" unbedingt vollständig von Ihrem Webspace.
