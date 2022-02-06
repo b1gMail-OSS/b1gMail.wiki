@@ -1,6 +1,7 @@
-Das b1gMail-Wiki dient als Hilfe-System für b1gMail.
+Das b1gMail-Wiki dient als Hilfe-System für b1gMail. / The b1gMail wiki serves as a help system for b1gMail.
 
-== Inhalt ==
+== German section ==
+
 === b1gMail ===
 * [[b1gMail:Installation|Installation]]
 * [[b1gMail:Administration|Administration]]
@@ -28,6 +29,14 @@ Das b1gMail-Wiki dient als Hilfe-System für b1gMail.
 === Entwickler ===
 * [[Entwickler:Plugins|Plugins]]
 * [[Entwickler:Templates|Templates]]
+
+== English section ==
+
+=== b1gMail ===
+* [[b1gMail:Installation_EN|Installation]]
+* [[b1gMail:Administration_EN|Administration]]
+* [[b1gMail:User|User]]
+* [[b1gMail:FAQ_EN|FAQ]]
 
 === Developer ===
 * [[Developer:Plugins|Plugins]]
