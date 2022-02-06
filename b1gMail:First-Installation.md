@@ -1,7 +1,8 @@
 If you are planning a new / first installation of b1gMail, please follow the following instructions.
 
-Set up a new POP3 account an configure your CatchAll feature to redirect all incoming mails for the domains you would like to use with b1gMail to this POP3 account. (This step is not required in case you plan to install and use b1gMailServer for email receiving.)
-Upload all files and folders contained in the folder "upload" of this package to your webspace (e.g. using a FTP client).
+Set up a new POP3 account an configure your CatchAll feature to redirect all incoming mails for the domains you would like to use with b1gMail to this POP3 account (This step is not required in case you plan to install and use b1gMailServer for email receiving). More about [[Receive method|b1gMail:Receivemethod]]
+
+Upload all files and folders contained in the folder "upload" of this package to your webspace (e.g. using a FTP client). 
 
 Provide the following files and folders at your webspace with writing permissions (normally chmod 666 for files and chmod 777 for folders):
 * serverlib/config.inc.php
