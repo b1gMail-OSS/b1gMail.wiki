@@ -17,4 +17,5 @@ Provide the following files and folders at your webspace with writing permission
 * temp/cache/
 * templates/modern/cache/
 * data/
+
 Open the set up wizard of b1gMail by visiting the folder /setup/ in your browser (e.g. http://www.your-domain.xy/b1gmail/setup/) and follow the on-screen instructions. After installing b1gMail successfully, necessarily delete the folder "setup" from your webspace.
