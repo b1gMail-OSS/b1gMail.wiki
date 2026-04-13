@@ -26,8 +26,8 @@ Sollte b1gMailServer eine E-Mail nicht finden, wird nur "Internal error" als Nac
 
 ## Welche Einstellungen sind in der Konfigurationsdatei (b1gmailserver.cfg) möglich? 
 
-Eine Auflistung aller möglichen Parameter finden Sie hier: [Konfigurationsdatei](b1gMailServer:Konfigurationsdatei).
+Eine Auflistung aller möglichen Parameter finden Sie hier: [[Konfigurationsdatei|b1gMailServer:Konfigurationsdatei]].
 
 ## Gibt es ein empfohlenes Setup für neue b1gMail-basierte Mailserver? 
 
-Einen Installationsvorschlag für neue Systeme finden Sie hier: [b1gMailServer:Vollständige-Installation-unter-Ubuntu-Server](b1gMailServer:Vollständige-Installation-unter-Ubuntu-Server).
+Einen Installationsvorschlag für neue Systeme finden Sie hier: [[b1gMailServer:Vollständige-Installation-unter-Ubuntu-Server]].
