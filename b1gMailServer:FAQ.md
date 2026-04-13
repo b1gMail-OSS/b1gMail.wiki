@@ -30,4 +30,4 @@ Eine Auflistung aller möglichen Parameter finden Sie hier: [Konfigurationsdatei
 
 ## Gibt es ein empfohlenes Setup für neue b1gMail-basierte Mailserver? 
 
-Einen Installationsvorschlag für neue Systeme finden Sie hier: [b1gMailServer:Vollständige-Installation-unter-Ubuntu-Server](b1gMailServer:Vollständige-Installation-unter-Ubuntu-Server.md).
+Einen Installationsvorschlag für neue Systeme finden Sie hier: [b1gMailServer:Vollständige-Installation-unter-Ubuntu-Server](Vollständige-Installation-unter-Ubuntu-Server).
