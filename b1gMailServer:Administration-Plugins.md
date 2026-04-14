@@ -4,7 +4,7 @@ Für Plugins, die diese Funktion unterstützen, kann per Klick auf 'Jetzt nach n
 
 # Installation von Plugins 
 
-Plugins werden i.d.R. installiert, indem man die .so-Datei (Linux) bzw. .dll-Datei (Windows) des Plugins in den Ordner _plugins_ unterhalb des b1gMailServer-Installationsverzeichnisses kopiert (<tt>/opt/b1gmailserver/plugins</tt> unter Linux). Es ist darauf zu achten, dass man die korrekte Datei verwendet, vor allem im Hinblick auf 32- und 64-bit-Versionen. 
+Plugins werden i.d.R. installiert, indem man die .so-Datei (Linux) bzw. .dll-Datei (Windows) des Plugins in den Ordner _plugins_ unterhalb des b1gMailServer-Installationsverzeichnisses kopiert (`/opt/b1gmailserver/plugins` unter Linux). Es ist darauf zu achten, dass man die korrekte Datei verwendet, vor allem im Hinblick auf 32- und 64-bit-Versionen. 
 
 Damit das Plugin geladen wird, muss der Warteschleifendienst auf der Seite [[E-Mail-Verarbeitung|b1gMailServer:Administration/E-Mail-Verarbeitung]] neu gestartet werden. Nachdem das Plugin zum ersten Mal geladen wurde, wird es im Adminbereich unter 'Plugins' angezeigt.
 
