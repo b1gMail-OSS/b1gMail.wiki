@@ -17,14 +17,13 @@ Sollte das Abo des Benutzers auslaufen (indem es nicht mehr verlängert wird), w
 Der Administrationsbereich des PremiumAccount-Plugins ist im Adminbereich unter 'Plugins' -> 'PremiumAccount' zu finden und gliedert sich in die folgenden Bereiche. Klicken Sie auf einen Bereichsnamen, um zur Dokumentation des entsprechenden Bereichs zu gelangen.
 
 * **[[Übersicht|PremiumAccount:Administration/Übersicht]]**  
-Zeigt eine Übersicht mit Kurzstatistiken und Statusinformationen an.  
+  Zeigt eine Übersicht mit Kurzstatistiken und Statusinformationen an.
 * **[[Pakete|PremiumAccount:Administration/Pakete]]**  
-Erlaubt die Einrichtung und Verwaltung von angebotenen Upgrade-Paketen.
+  Erlaubt die Einrichtung und Verwaltung von angebotenen Upgrade-Paketen.
 * **[[Abonnements|PremiumAccount:Administration/Abonnements]]**  
-Erlaubt die Verwaltung bestehender Abonnements.
+  Erlaubt die Verwaltung bestehender Abonnements.
 * **[[Einstellungen|PremiumAccount:Administration/Einstellungen]]**  
-Erlaubt das Konfigurieren des PremiumAccount-Plugins.
-
+  Erlaubt das Konfigurieren des PremiumAccount-Plugins.
 
 # Verwaltung von Zahlungen 
 
