@@ -1,6 +1,0 @@
-== Erst-Installation ==
-Wenn Sie eine neue b1gMail-Installation durchführen wollen, fahren Sie bitte mit folgendem Artikel fort: [[b1gMail:Erst-Installation|Erst-Installation]]
-
-== Sonstiges ==
-* Anleitung zur Einrichtung der [[b1gMail:Synchronisation mit Mobilgeräten|Synchronisation mit Mobilgeräten wie iPhone/iPad/Android]]
-* Hinweise zum [[b1gMail:Server-Umzug|Umzug auf einen neuen Server]]
