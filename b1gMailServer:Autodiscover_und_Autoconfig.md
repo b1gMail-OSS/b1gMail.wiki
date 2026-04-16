@@ -23,10 +23,8 @@ Die Verwendung von Autodiscover (Microsoft Outlook) ist nur möglich, wenn der W
 
 ## Autodiscover (Microsoft Outlook) 
 
-<div style="border:1px solid #ccc;background-color:#ffc;padding-left:1em;">
-<p>**Achtung!** Die Verwendung von Autodiscover erfordert einen bereits korrekt konfigurierten SSL-VHost.
-Diese Anleitung geht davon aus, dass als Webserver Apache verwendet wird.</p>
-</div>
+<mark>**Achtung!** Die Verwendung von Autodiscover erfordert einen bereits korrekt konfigurierten SSL-VHost.
+Diese Anleitung geht davon aus, dass als Webserver Apache verwendet wird.</mark>
 
 1. Öffnen Sie die Webserver-Konfigurationsdatei, die Ihren SSL-Vhost enthält, in einem Texteditor.
 1. Fügen Sie im VHost die folgenden Zeilen hinzu, wobei Sie _http://www.example.com/b1gmail/_ durch die URL zu Ihrer b1gMail-Installation ersetzen:
